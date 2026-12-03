@@ -16,6 +16,7 @@ import { SuitePreviewDrawer } from "@/components/ui/SuitePreviewDrawer";
 import { RiveScene } from "@/components/rive/RiveScene";
 import { ScrollSection } from "@/components/motion/ScrollSection";
 import { TechnoObjectReveal } from "@/components/motion/TechnoObjectReveal";
+import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
 
 const CATEGORIES: ("All" | SuiteCategory)[] = [
   "All",
@@ -31,6 +32,7 @@ export function SuitesBentoSection() {
     "All" | SuiteCategory
   >("All");
   const [previewSuite, setPreviewSuite] = useState<ProductSuite | null>(null);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
   const filteredSuites = useMemo(() => {
     if (selectedCategory === "All") return PRODUCT_SUITES;
@@ -71,30 +73,42 @@ export function SuitesBentoSection() {
           </Link>
         </div>
 
-        {/* Clean Pill Filters */}
-        <div data-animate-item className="mt-6 flex flex-wrap items-center gap-2">
-          {CATEGORIES.map((cat) => {
-            const active = cat === selectedCategory;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                  active ? "text-white" : "clean-btn-light text-[#5c5852]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="suite-filter-pill"
-                    className="absolute inset-0 rounded-full bg-[#131418]"
-                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                  />
-                )}
-                <span className="relative z-10">{cat}</span>
-              </button>
-            );
-          })}
+        {/* Clean Pill Filters + Rive State Sequence */}
+        <div
+          data-animate-item
+          className="mt-6 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            {CATEGORIES.map((cat) => {
+              const active = cat === selectedCategory;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    active ? "text-white" : "clean-btn-light text-[#5c5852]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="suite-filter-pill"
+                      className="absolute inset-0 rounded-full bg-[#131418]"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <FlashStateTrack
+            states={["intro", "idle", "hover"]}
+            activeState={hoveredSlug ? "hover" : "idle"}
+            theme="light"
+            className="hidden sm:inline-flex"
+          />
         </div>
 
         {/* Sleek Suite Cards with Icons8 3D & Rive Visuals */}
@@ -114,6 +128,10 @@ export function SuitesBentoSection() {
                 <SpotlightCard
                   variant="skeuo"
                   onClick={() => setPreviewSuite(suite)}
+                  onMouseEnter={() => setHoveredSlug(suite.slug)}
+                  onMouseLeave={() =>
+                    setHoveredSlug((prev) => (prev === suite.slug ? null : prev))
+                  }
                   className="h-full p-6 cursor-pointer"
                 >
                   <div className="flex h-full flex-col justify-between gap-5">

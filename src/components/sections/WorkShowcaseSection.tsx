@@ -11,6 +11,7 @@ import { CASE_STUDIES, CaseStudy } from "@/data/work";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { TechnoObjectReveal } from "@/components/motion/TechnoObjectReveal";
+import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -84,13 +85,21 @@ export function WorkShowcaseSection() {
             />
           </div>
 
-          <Link
-            href="/work"
-            className="clean-btn-light rounded-full px-4 py-2 text-xs font-medium text-[#131418] inline-flex items-center gap-1.5 self-start sm:self-auto"
-          >
-            <span>All case studies</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <FlashStateTrack
+              states={["intro", "idle", "hover"]}
+              activeState={selectedCase ? 2 : 1}
+              theme="light"
+              className="hidden sm:inline-flex"
+            />
+            <Link
+              href="/work"
+              className="clean-btn-light rounded-full px-4 py-2 text-xs font-medium text-[#131418] inline-flex items-center gap-1.5"
+            >
+              <span>All case studies</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         <div

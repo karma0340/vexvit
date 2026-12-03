@@ -76,13 +76,13 @@ export function VelocityMarquee({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-24 bg-gradient-to-r ${
-          isSpatial ? "from-[#0e1118]" : "from-[#f5efe6]"
+          isSpatial ? "from-[#050816]" : "from-[#f5efe6]"
         } to-transparent`}
       />
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-24 bg-gradient-to-l ${
-          isSpatial ? "from-[#0e1118]" : "from-[#f5efe6]"
+          isSpatial ? "from-[#050816]" : "from-[#f5efe6]"
         } to-transparent`}
       />
       <div ref={trackRef} className="flex w-max items-center gap-2.5 will-change-transform py-1">

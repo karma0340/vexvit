@@ -1,6 +1,5 @@
 import React from "react";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ProofMarqueeSection } from "@/components/sections/ProofMarqueeSection";
+import { HeroLaptopBand } from "@/components/sections/HeroLaptopBand";
 import { EcosystemWalkthroughSection } from "@/components/sections/EcosystemWalkthroughSection";
 import { SuitesBentoSection } from "@/components/sections/SuitesBentoSection";
 import { ServicesKineticSection } from "@/components/sections/ServicesKineticSection";
@@ -11,10 +10,9 @@ import { ScopeEstimatorAndFaqSection } from "@/components/sections/ScopeEstimato
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <ProofMarqueeSection />
-      <EcosystemWalkthroughSection />
+      <HeroLaptopBand />
       <SuitesBentoSection />
+      <EcosystemWalkthroughSection />
       <ServicesKineticSection />
       <ProcessTimelineSection />
       <WorkShowcaseSection />

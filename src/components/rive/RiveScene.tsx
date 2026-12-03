@@ -12,7 +12,9 @@ export interface RiveSceneProps {
   clickInputName?: string;
   numberInputs?: Record<string, number>;
   triggerPulse?: { name: string; count: number } | null;
+  hideNodes?: string[];
   fit?: "contain" | "cover";
+  alignment?: "center" | "right" | "bottomRight";
   className?: string;
   fallback?: React.ReactNode;
 }
@@ -26,11 +28,20 @@ function RiveCanvasInner({
   clickInputName,
   numberInputs,
   triggerPulse,
+  hideNodes,
   fit = "contain",
+  alignment = "center",
   className = "",
   onError,
 }: Omit<RiveSceneProps, "fallback"> & { onError: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const riveAlignment =
+    alignment === "right"
+      ? Alignment.CenterRight
+      : alignment === "bottomRight"
+        ? Alignment.BottomRight
+        : Alignment.Center;
 
   const { rive, RiveComponent } = useRive(
     {
@@ -41,7 +52,7 @@ function RiveCanvasInner({
       autoplay: true,
       layout: new Layout({
         fit: fit === "cover" ? Fit.Cover : Fit.Contain,
-        alignment: Alignment.Center,
+        alignment: riveAlignment,
       }),
       onLoadError: () => onError(),
     },
@@ -50,6 +61,29 @@ function RiveCanvasInner({
       shouldResizeCanvasToContainer: true,
     }
   );
+
+  // Hide specified named artboard nodes cleanly when available
+  useEffect(() => {
+    if (!rive || !hideNodes || hideNodes.length === 0) return;
+    try {
+      const targetArtboard = artboard ? rive.getArtboard(artboard) : null;
+      const native = targetArtboard?.nativeArtboard;
+      if (!native) return;
+      hideNodes.forEach((nodeName) => {
+        try {
+          const n = native.node(nodeName);
+          if (n) {
+            n.scaleX = 0;
+            n.scaleY = 0;
+          }
+        } catch {
+          // Node may not exist on all artboards
+        }
+      });
+    } catch {
+      // Safe fallback if artboard node lookup is unavailable
+    }
+  }, [rive, artboard, hideNodes]);
 
   // Pause offscreen Rive canvases for smooth 60fps Lenis scrolling
   useEffect(() => {

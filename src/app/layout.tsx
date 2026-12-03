@@ -7,6 +7,7 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { TechnoLoader } from "@/components/ui/TechnoLoader";
+import { ScrollCharacterGuide } from "@/components/motion/ScrollCharacterGuide";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -43,6 +44,7 @@ export default function RootLayout({
             <SmoothScrollProvider>
               <Navbar />
               <main className="flex-1">{children}</main>
+              <ScrollCharacterGuide />
               <Footer />
             </SmoothScrollProvider>
           </Suspense>

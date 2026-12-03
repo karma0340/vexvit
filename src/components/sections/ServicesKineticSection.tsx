@@ -1,26 +1,21 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { ENGINEERING_SERVICES } from "@/data/services";
 import { TextReveal } from "@/components/ui/TextReveal";
-import { RiveScene } from "@/components/rive/RiveScene";
 import { ScrollSection } from "@/components/motion/ScrollSection";
 import { InteractiveGridBg } from "@/components/backgrounds/InteractiveGridBg";
-import { SERVICE_ILLUSTRATIONS } from "@/components/illustrations/StudioIllustrations";
+import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
+import {
+  SERVICE_ILLUSTRATIONS,
+  WebPlatformIllustration,
+} from "@/components/illustrations/StudioIllustrations";
 
 export function ServicesKineticSection() {
   const [expandedId, setExpandedId] = useState<string>("web");
-  const [flyCount, setFlyCount] = useState(0);
-  const [skinIndex, setSkinIndex] = useState(0);
-
-  const robotNumbers = useMemo(() => ({ Skin: skinIndex }), [skinIndex]);
-  const robotPulse = useMemo(
-    () => ({ name: "Fly", count: flyCount }),
-    [flyCount]
-  );
 
   return (
     <section
@@ -49,44 +44,31 @@ export function ServicesKineticSection() {
               </p>
             </div>
 
-            {/* Interactive Rive Cute Robot AI Card */}
-            <div className="rounded-3xl bg-[#0e1118] text-white p-5 space-y-4">
+            {/* Interactive Studio Pod with Rive Flash State Sequence */}
+            <div
+              data-rive-interactive="true"
+              className="rounded-3xl bg-[#0e1118] text-white p-5 space-y-4 border border-white/10"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  Studio Runtime
+                </span>
+                <FlashStateTrack
+                  states={["scope", "build", "ship"]}
+                  activeState={expandedId ? 2 : 1}
+                  theme="dark"
+                />
+              </div>
+
               <div className="flex items-center gap-4">
-                <div
-                  onClick={() => setFlyCount((c) => c + 1)}
-                  className="h-24 w-24 shrink-0 rounded-2xl bg-white/[0.04] overflow-hidden cursor-pointer"
-                  title="Click robot to trigger fly!"
-                >
-                  <RiveScene
-                    src="/rive/cute-robot.riv"
-                    artboard="Character"
-                    stateMachine="Motion"
-                    numberInputs={robotNumbers}
-                    triggerPulse={robotPulse}
-                    fit="contain"
-                  />
+                <div className="h-22 w-24 shrink-0 rounded-2xl bg-white/[0.04] overflow-hidden flex items-center justify-center p-2">
+                  <WebPlatformIllustration className="h-16 w-16" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">AI-Native Delivery</p>
+                  <p className="text-sm font-semibold">Dedicated Studio Pod</p>
                   <p className="mt-0.5 text-xs text-slate-400">
-                    Click robot to boost or swap skin.
+                    Designers, mobile devs & cloud architects under one roof.
                   </p>
-                  <div className="mt-2.5 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setFlyCount((c) => c + 1)}
-                      className="rounded-full bg-blue-600 hover:bg-blue-500 px-2.5 py-1 text-[11px] font-medium text-white cursor-pointer"
-                    >
-                      Fly Bot
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSkinIndex((s) => (s + 1) % 4)}
-                      className="rounded-full bg-white/10 hover:bg-white/15 px-2.5 py-1 text-[11px] text-slate-200 cursor-pointer"
-                    >
-                      Skin
-                    </button>
-                  </div>
                 </div>
               </div>
 

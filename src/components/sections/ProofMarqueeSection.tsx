@@ -6,6 +6,7 @@ import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { VelocityMarquee } from "@/components/ui/VelocityMarquee";
 import { ScrollSection } from "@/components/motion/ScrollSection";
 import { TechnoObjectReveal } from "@/components/motion/TechnoObjectReveal";
+import { RiveScene } from "@/components/rive/RiveScene";
 
 const STACK_ROW_A = [
   "Food Delivery",
@@ -107,13 +108,19 @@ export function ProofMarqueeSection() {
               </p>
             </div>
             <TechnoObjectReveal className="h-20 w-24 shrink-0 flex items-center justify-center rounded-2xl bg-[#f5efe6] p-1.5">
-              <Image
-                src="/illustrations/food-delivery.png"
-                alt="Rapid app delivery ecosystem"
-                width={88}
-                height={88}
-                sizes="96px"
-                className="h-full w-full object-contain"
+              <RiveScene
+                src="/rive/jctoon-delivery.riv"
+                fit="contain"
+                fallback={
+                  <Image
+                    src="/illustrations/food-delivery.png"
+                    alt="Rapid app delivery ecosystem"
+                    width={88}
+                    height={88}
+                    sizes="96px"
+                    className="h-full w-full object-contain"
+                  />
+                }
               />
             </TechnoObjectReveal>
           </div>

@@ -10,6 +10,7 @@ import { TextReveal } from "@/components/ui/TextReveal";
 import { RiveScene } from "@/components/rive/RiveScene";
 import { TechnoObjectReveal } from "@/components/motion/TechnoObjectReveal";
 import { InteractiveGridBg } from "@/components/backgrounds/InteractiveGridBg";
+import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -197,9 +198,12 @@ export function EcosystemWalkthroughSection() {
                     </p>
                   </div>
                 </div>
-                <span className="text-xs text-emerald-400 font-medium">
-                  Synced
-                </span>
+                <FlashStateTrack
+                  states={["customer", "fleet", "admin"]}
+                  activeState={activeStage as 0 | 1 | 2}
+                  theme="dark"
+                  onSelectState={(idx) => setActiveStage(idx)}
+                />
               </div>
 
               <AnimatePresence mode="wait">

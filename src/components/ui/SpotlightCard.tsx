@@ -7,6 +7,8 @@ interface SpotlightCardProps {
   className?: string;
   variant?: "light" | "dark" | "skeuo" | "spatial";
   onClick?: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }
 
 export function SpotlightCard({
@@ -14,6 +16,8 @@ export function SpotlightCard({
   className = "",
   variant = "skeuo",
   onClick,
+  onMouseEnter,
+  onMouseLeave,
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [coords, setCoords] = useState({ x: 0, y: 0, active: false });
@@ -30,6 +34,7 @@ export function SpotlightCard({
 
   const handleMouseLeave = () => {
     setCoords((prev) => ({ ...prev, active: false }));
+    onMouseLeave?.();
   };
 
   const isDark = variant === "dark" || variant === "spatial";
@@ -39,7 +44,9 @@ export function SpotlightCard({
   return (
     <div
       ref={cardRef}
+      data-rive-interactive="true"
       onMouseMove={handleMouseMove}
+      onMouseEnter={onMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       className={`group relative overflow-hidden rounded-3xl transition-all duration-300 ${surfaceClass} ${className}`}

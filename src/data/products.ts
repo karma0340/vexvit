@@ -545,11 +545,7 @@ export const PRODUCT_SUITES: ProductSuite[] = [
     launchTime: "2–4 Weeks",
     platforms: ["Web Copilot", "Mobile SDK", "API Pipeline", "Eval Dashboard"],
     badge: "AI Native",
-    riveAsset: {
-      src: "/rive/cute-robot.riv",
-      artboard: "Character",
-      stateMachine: "Motion",
-    },
+    illustration: "/illustrations/dev-studio.png",
     features: [
       "Domain-Grounded RAG Assistants & Agents",
       "Document / Image Vision Extraction",

@@ -6,8 +6,9 @@ import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/faq";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { RiveScene } from "@/components/rive/RiveScene";
 import { ScrollSection } from "@/components/motion/ScrollSection";
+import { MobileEcosystemIllustration } from "@/components/illustrations/StudioIllustrations";
+import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
 
 const BASE_MODELS = [
   { id: "suite", label: "White-Label Suite", days: 7, tier: "Rapid Launch" },
@@ -39,14 +40,12 @@ export function ScopeEstimatorAndFaqSection() {
   ]);
   const [selectedAddons, setSelectedAddons] = useState<string[]>(["payments"]);
   const [openFaq, setOpenFaq] = useState<number>(0);
-  const [botPulse, setBotPulse] = useState(0);
 
   const toggleItem = (
     id: string,
     list: string[],
     setter: React.Dispatch<React.SetStateAction<string[]>>
   ) => {
-    setBotPulse((c) => c + 1);
     setter(
       list.includes(id)
         ? list.length > 1
@@ -74,11 +73,6 @@ export function ScopeEstimatorAndFaqSection() {
     };
   }, [baseModel, selectedSurfaces, selectedAddons]);
 
-  const pulseObj = useMemo(
-    () => ({ name: "Fly", count: botPulse }),
-    [botPulse]
-  );
-
   return (
     <section
       id="estimator"
@@ -100,18 +94,8 @@ export function ScopeEstimatorAndFaqSection() {
                   Configure your launch stack.
                 </h2>
               </div>
-              <div
-                onClick={() => setBotPulse((c) => c + 1)}
-                className="h-16 w-16 shrink-0 rounded-2xl bg-[#0e1118] overflow-hidden cursor-pointer"
-                title="Rive estimator helper"
-              >
-                <RiveScene
-                  src="/rive/cute-robot.riv"
-                  artboard="Character"
-                  stateMachine="Motion"
-                  triggerPulse={pulseObj}
-                  fit="contain"
-                />
+              <div className="h-16 w-16 shrink-0 rounded-2xl bg-[#f5efe6] flex items-center justify-center p-1.5">
+                <MobileEcosystemIllustration className="h-12 w-12" />
               </div>
             </div>
 
@@ -127,10 +111,7 @@ export function ScopeEstimatorAndFaqSection() {
                       <button
                         key={m.id}
                         type="button"
-                        onClick={() => {
-                          setBaseModel(m.id);
-                          setBotPulse((c) => c + 1);
-                        }}
+                        onClick={() => setBaseModel(m.id)}
                         className={`rounded-2xl px-3 py-2.5 text-left transition-all cursor-pointer ${
                           active
                             ? "bg-[#131418] text-white"
@@ -212,22 +193,44 @@ export function ScopeEstimatorAndFaqSection() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-[#0e1118] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <p className="text-xs text-slate-400">Estimated Go-Live</p>
-                <p className="mt-0.5 text-2xl font-semibold tabular-nums">
-                  {estimate.minDays}–{estimate.maxDays} Days
-                </p>
-                <p className="text-xs text-emerald-400">{estimate.tier}</p>
+            <div
+              data-rive-interactive="true"
+              className="mt-6 rounded-2xl bg-[#0e1118] text-white p-5 space-y-4 border border-white/10"
+            >
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                  Build State
+                </span>
+                <FlashStateTrack
+                  states={["stack", "surfaces", "launch"]}
+                  activeState={
+                    selectedAddons.length > 0
+                      ? 2
+                      : selectedSurfaces.length > 0
+                        ? 1
+                        : 0
+                  }
+                  theme="dark"
+                />
               </div>
-              <MagneticButton
-                href={`/contact?${estimate.query}`}
-                variant="white"
-                size="md"
-              >
-                <span>Book Demo</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </MagneticButton>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs text-slate-400">Estimated Go-Live</p>
+                  <p className="mt-0.5 text-2xl font-semibold tabular-nums">
+                    {estimate.minDays}–{estimate.maxDays} Days
+                  </p>
+                  <p className="text-xs text-emerald-400">{estimate.tier}</p>
+                </div>
+                <MagneticButton
+                  href={`/contact?${estimate.query}`}
+                  variant="white"
+                  size="md"
+                >
+                  <span>Book Demo</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </MagneticButton>
+              </div>
             </div>
           </div>
 

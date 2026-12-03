@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,12 +9,14 @@ import { PROCESS_STEPS } from "@/data/faq";
 import { TextReveal } from "@/components/ui/TextReveal";
 import { AuroraBeamsBg } from "@/components/backgrounds/AuroraBeamsBg";
 import { RiveScene } from "@/components/rive/RiveScene";
+import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ProcessTimelineSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -87,11 +89,16 @@ export function ProcessTimelineSection() {
           {PROCESS_STEPS.map((item, idx) => (
             <motion.div
               key={item.step}
+              data-rive-interactive="true"
+              onMouseEnter={() => setHoveredStep(idx)}
+              onMouseLeave={() =>
+                setHoveredStep((prev) => (prev === idx ? null : prev))
+              }
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.32, delay: idx * 0.05 }}
-              className="rounded-3xl spatial-card p-5 flex flex-col justify-between gap-4"
+              className="rounded-3xl spatial-card p-5 flex flex-col justify-between gap-4 hover:border-cyan-400/35 transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between text-xs">
@@ -107,6 +114,11 @@ export function ProcessTimelineSection() {
                   {item.description}
                 </p>
               </div>
+              <FlashStateTrack
+                states={["intro", "idle", "hover"]}
+                activeState={hoveredStep === idx ? "hover" : "idle"}
+                theme="dark"
+              />
             </motion.div>
           ))}
         </div>
