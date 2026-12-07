@@ -13,8 +13,10 @@ interface ScrollSectionProps {
 }
 
 /**
- * GSAP ScrollTrigger staggered entrance that keeps elements visible (never traps
- * elements at opacity: 0 behind pinned sections) and animates y + subtle scale.
+ * Disciplined two-beat GSAP ScrollTrigger entrance:
+ * 1) Heading/header containers settle first
+ * 2) Content cards/containers reveal smoothly in staggered sequence
+ * Starts opacity at 0.12 (never trapped invisible) and clears inline styles on finish.
  */
 export function ScrollSection({
   children,
@@ -30,22 +32,40 @@ export function ScrollSection({
     if (prefersReduced || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
+      const headings = rootRef.current?.querySelectorAll("[data-animate-heading]");
       const items = rootRef.current?.querySelectorAll(staggerSelector);
-      if (!items || items.length === 0) return;
 
-      gsap.from(items, {
-        y: 22,
-        scale: 0.985,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: "top 88%",
-          once: true,
-        },
-      });
+      if (headings && headings.length > 0) {
+        gsap.from(headings, {
+          opacity: 0.15,
+          y: 16,
+          duration: 0.48,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      }
+
+      if (items && items.length > 0) {
+        gsap.from(items, {
+          opacity: 0.15,
+          y: 22,
+          scale: 0.982,
+          duration: 0.54,
+          stagger: 0.055,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      }
     }, rootRef);
 
     return () => ctx.revert();

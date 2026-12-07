@@ -1,9 +1,17 @@
 import React from "react";
+import type { Metadata } from "next";
 import { ArrowUpRight, Code2, Cpu, ShieldCheck, Users } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { BRAND_CONTACT } from "@/data/navigation";
 import { RiveScene } from "@/components/rive/RiveScene";
+
+export const metadata: Metadata = {
+  title: "About Vexvit Engineering Studio",
+  description:
+    "Meet the in-house product engineering studio shipping white-label platforms and bespoke AI, Web, Mobile & Cloud systems.",
+  alternates: { canonical: "/about" },
+};
 
 const PILLARS = [
   {

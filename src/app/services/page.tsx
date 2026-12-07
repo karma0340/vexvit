@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { ENGINEERING_SERVICES } from "@/data/services";
@@ -7,6 +8,13 @@ import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { InteractiveGridBg } from "@/components/backgrounds/InteractiveGridBg";
 import { SERVICE_ILLUSTRATIONS } from "@/components/illustrations/StudioIllustrations";
+
+export const metadata: Metadata = {
+  title: "Custom Web, Mobile, AI & Cloud Engineering",
+  description:
+    "In-house designers, Flutter & React Native engineers, AI architects, and AWS DevOps leads building bespoke platforms.",
+  alternates: { canonical: "/services" },
+};
 
 export default function ServicesPage() {
   return (

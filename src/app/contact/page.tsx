@@ -1,6 +1,14 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { ContactStudioClient } from "@/components/sections/ContactStudioClient";
+
+export const metadata: Metadata = {
+  title: "Book a Live Demo & Scope Studio",
+  description:
+    "Schedule a live sandbox walkthrough of any white-label app suite or scope a custom engineering engagement with Vexvit.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

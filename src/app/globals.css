@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm Maximalism Light Palette */
-  --bg-sand: #f5efe6;
-  --bg-alabaster: #faf8f4;
+  /* Warm Cream Editorial Palette (Wix wh-1241 inspired) */
+  --bg-sand: #faf5e6;
+  --bg-alabaster: #f4eedc;
   --surface-white: #ffffff;
-  --ink-primary: #131418;
-  --ink-secondary: #5c5852;
-  --border-sand: rgba(20, 18, 16, 0.08);
+  --ink-primary: #1f241b;
+  --ink-secondary: #53584d;
+  --border-sand: rgba(31, 36, 27, 0.08);
 
   /* Sleek Spatial Dark Palette */
-  --bg-spatial: #0e1118;
+  --bg-spatial: #050816;
   --surface-spatial: rgba(26, 31, 44, 0.72);
   --ink-spatial: #f8fafc;
   --muted-spatial: #94a3b8;
   --border-spatial: rgba(255, 255, 255, 0.11);
 
-  /* Refined Brand Accents */
+  /* Refined Brand & Pastel Accents */
   --accent-blue: #2563eb;
   --accent-indigo: #4f46e5;
   --accent-emerald: #10b981;
   --accent-coral: #f05232;
+  --pastel-lavender: #ddd2fa;
+  --pastel-mint: #cbeb9e;
+  --pastel-sky: #d5e8fa;
 }
 
 @theme inline {
   --color-background: var(--bg-sand);
   --color-foreground: var(--ink-primary);
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -55,20 +58,19 @@ html.lenis body {
 body {
   background: var(--bg-sand);
   color: var(--ink-primary);
-  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-mono-label {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.015em;
 }
 
 .display-tracking {
-  letter-spacing: -0.028em;
+  letter-spacing: -0.015em;
 }
 
 /* =========================================================

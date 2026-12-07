@@ -27,8 +27,14 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#0e1118] text-slate-200 border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 pt-14 pb-10 sm:px-8">
+    <footer className="relative bg-[#050816] text-slate-200">
+      <div
+        aria-hidden="true"
+        className="h-7 w-full bg-[#FAF5E6]"
+      >
+        <div className="h-full w-full rounded-t-[32px] bg-[#050816]" />
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pt-10 pb-10 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-white/10">
           <div>
             <h2 className="text-2xl sm:text-4xl font-semibold text-white display-tracking">

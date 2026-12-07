@@ -9,9 +9,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { CASE_STUDIES, CaseStudy } from "@/data/work";
 import { TextReveal } from "@/components/ui/TextReveal";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { TechnoObjectReveal } from "@/components/motion/TechnoObjectReveal";
 import { FlashStateTrack } from "@/components/motion/FlashStateTrack";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { SmoothScrollReveal } from "@/components/motion/SmoothScrollReveal";
+import { MinimalRingedPlanet } from "@/components/illustrations/PlayfulCharms";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,13 @@ const SECTOR_THUMB: Record<CaseStudy["sector"], string> = {
   Enterprise: "/illustrations/dev-studio.png",
   Lifestyle: "/illustrations/glass-rocket.png",
 };
+
+const WORK_TABS = [
+  { card: "bg-white", tab: "bg-white" },
+  { card: "bg-[#DDD2FA]", tab: "bg-[#DDD2FA]" },
+  { card: "bg-[#CBEB9E]", tab: "bg-[#CBEB9E]" },
+  { card: "bg-[#D5E8FA]", tab: "bg-[#D5E8FA]" },
+];
 
 export function WorkShowcaseSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -72,29 +80,30 @@ export function WorkShowcaseSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="relative bg-[#f5efe6] text-[#131418] py-14 sm:py-20 overflow-hidden"
+      className="relative bg-[#FAF5E6] text-[#1F241B] py-14 sm:py-20 overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <SmoothScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-blue-600">Selected Work</p>
             <TextReveal
               as="h2"
-              text="Shipped platforms across retail, hospitality & health."
-              className="mt-1.5 text-2xl sm:text-4xl font-semibold text-[#131418] display-tracking"
+              text="Shipped platforms & scale."
+              className="mt-1.5 text-2xl sm:text-4xl font-semibold text-[#1F241B] display-tracking leading-[1.18]"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-4 self-start sm:self-auto">
+            <MinimalRingedPlanet className="hidden md:block h-14 w-14 animate-bob shrink-0" />
             <FlashStateTrack
               states={["intro", "idle", "hover"]}
               activeState={selectedCase ? 2 : 1}
               theme="light"
-              className="hidden sm:inline-flex"
+              className="inline-flex"
             />
             <Link
               href="/work"
-              className="clean-btn-light rounded-full px-4 py-2 text-xs font-medium text-[#131418] inline-flex items-center gap-1.5"
+              className="clean-btn-light rounded-full px-4 py-2 text-xs font-medium text-[#1F241B] inline-flex items-center gap-1.5"
             >
               <span>All case studies</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -104,64 +113,78 @@ export function WorkShowcaseSection() {
 
         <div
           ref={trackWrapperRef}
-          className="mt-8 overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory lg:snap-none"
+          className="mt-9 overflow-x-auto lg:overflow-visible no-scrollbar snap-x snap-mandatory lg:snap-none"
         >
-          <div ref={trackRef} className="flex gap-4 w-max pb-3 lg:pb-0">
-            {CASE_STUDIES.map((cs) => (
-              <div
-                key={cs.slug}
-                className="snap-start w-[290px] sm:w-[340px] shrink-0"
-              >
-                <SpotlightCard
-                  variant="skeuo"
-                  onClick={() => setSelectedCase(cs)}
-                  className="h-full p-6 cursor-pointer"
+          <div ref={trackRef} className="flex gap-5 w-max pb-4 lg:pb-0">
+            {CASE_STUDIES.map((cs, idx) => {
+              const tone = WORK_TABS[idx % WORK_TABS.length];
+              return (
+                <div
+                  key={cs.slug}
+                  className="snap-start w-[275px] sm:w-[325px] shrink-0"
                 >
-                  <div className="flex h-full flex-col justify-between gap-5">
-                    <div>
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          <span className="text-xs text-[#5c5852]">
-                            {cs.sector} · {cs.year}
-                          </span>
-                          <p className="mt-3 text-3xl font-semibold text-[#131418]">
-                            {cs.impactMetric}
-                          </p>
-                          <p className="text-xs text-emerald-700 font-medium">
-                            {cs.impactLabel}
-                          </p>
-                        </div>
-                        <TechnoObjectReveal className="shrink-0">
-                          <Image
-                            src={SECTOR_THUMB[cs.sector]}
-                            alt={cs.sector}
-                            width={64}
-                            height={64}
-                            sizes="64px"
-                            className="h-16 w-16 object-contain"
-                          />
-                        </TechnoObjectReveal>
+                  <TiltCard maxTilt={4}>
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setSelectedCase(cs)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedCase(cs);
+                        }
+                      }}
+                      className="group h-full cursor-pointer pt-4"
+                    >
+                      {/* Folder Tab Notch */}
+                      <div
+                        className={`inline-flex items-center gap-1.5 rounded-t-2xl px-4 py-1.5 text-[11px] font-semibold text-[#1F241B] border border-b-0 border-black/[0.06] ${tone.tab}`}
+                      >
+                        <span>{cs.sector}</span>
+                        <span className="opacity-45">·</span>
+                        <span>{cs.year}</span>
                       </div>
 
-                      <h3 className="mt-4 text-lg font-semibold text-[#131418] group-hover:text-blue-600 transition-colors">
-                        {cs.client}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#5c5852] line-clamp-2">
-                        {cs.headline}
-                      </p>
-                    </div>
+                      <div
+                        className={`rounded-b-3xl rounded-tr-3xl p-6 border border-black/[0.06] shadow-[0_14px_30px_-14px_rgba(31,36,27,0.12)] flex flex-col justify-between gap-6 ${tone.card}`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <p className="text-3xl font-semibold text-[#1F241B]">
+                              {cs.impactMetric}
+                            </p>
+                            <p className="mt-1 text-xs text-[#1F241B]/75 font-medium">
+                              {cs.impactLabel}
+                            </p>
+                          </div>
 
-                    <div className="pt-3 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium text-[#131418]">
-                      <span>View details</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                          <div className="h-16 w-16 shrink-0 rounded-2xl bg-white/70 p-1.5 flex items-center justify-center">
+                            <Image
+                              src={SECTOR_THUMB[cs.sector]}
+                              alt={cs.sector}
+                              width={56}
+                              height={56}
+                              sizes="56px"
+                              className="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-black/[0.07] flex items-center justify-between">
+                          <h3 className="text-base font-semibold text-[#1F241B] group-hover:text-blue-700 transition-colors">
+                            {cs.client}
+                          </h3>
+                          <ArrowUpRight className="h-4 w-4 text-[#53584D] group-hover:text-blue-700" />
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </SpotlightCard>
-              </div>
-            ))}
+                  </TiltCard>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </div>
+      </SmoothScrollReveal>
 
       <AnimatePresence>
         {selectedCase && (
@@ -239,7 +262,7 @@ export function WorkShowcaseSection() {
                 <Link
                   href={`/contact?ref=${selectedCase.slug}`}
                   onClick={() => setSelectedCase(null)}
-                  className="rounded-full bg-white px-4 py-2 text-xs font-medium text-[#131418] inline-flex items-center gap-1"
+                  className="rounded-full bg-white px-4 py-2 text-xs font-medium text-[#1F241B] inline-flex items-center gap-1"
                 >
                   <span>Build similar</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

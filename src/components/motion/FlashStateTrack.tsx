@@ -71,7 +71,7 @@ export function FlashStateTrack({
                   : undefined
               }
               tabIndex={onSelectState ? 0 : -1}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] tracking-wide transition-all duration-300 ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-all duration-300 ${
                 onSelectState ? "cursor-pointer" : "pointer-events-none"
               } ${
                 isActive

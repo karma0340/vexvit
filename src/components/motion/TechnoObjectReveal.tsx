@@ -12,8 +12,7 @@ interface TechnoObjectRevealProps {
 }
 
 /**
- * Makes section subject visuals (3D objects / Rive rigs) emerge cleanly out of
- * the backdrop on scroll down and subtly settle on scroll up.
+ * Smooth scrubbed emergence for 3D objects & Rive scenes synchronized to scroll.
  */
 export function TechnoObjectReveal({
   children,
@@ -30,7 +29,7 @@ export function TechnoObjectReveal({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ref.current,
-        { scale: 0.86, y: 18 },
+        { scale: 0.9, y: 14 },
         {
           scale: 1,
           y: 0,
@@ -38,8 +37,8 @@ export function TechnoObjectReveal({
           scrollTrigger: {
             trigger: ref.current,
             start: "top 92%",
-            end: "top 45%",
-            scrub: 0.6,
+            end: "top 48%",
+            scrub: 0.55,
           },
         }
       );

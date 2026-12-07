@@ -1,7 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { SuitesBentoSection } from "@/components/sections/SuitesBentoSection";
 import { ProcessTimelineSection } from "@/components/sections/ProcessTimelineSection";
+
+export const metadata: Metadata = {
+  title: "White-Label App Suites",
+  description:
+    "Explore 8 production-tested white-label ecosystems: Food Delivery, Ride & Taxi, Quick Commerce, Pharmacy, Home Services, Hotel Stays, Super App, and AI.",
+  alternates: { canonical: "/products" },
+};
 
 export default function ProductsPage() {
   return (
